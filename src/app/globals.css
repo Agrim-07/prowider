@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+@theme inline {
+  --font-sans: 'DM Sans Variable', sans-serif; --font-display: 'Fraunces Variable', Georgia, serif;
+  --color-canvas: var(--canvas); --color-paper: var(--paper); --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-line: var(--line); --color-soft: var(--soft); --color-track: var(--track); --color-selected: var(--selected);
+  --color-accent: #a3442b; --color-accent-text: var(--accent-text); --color-error: var(--error);
+}
+:root { color-scheme: light dark;
+  --canvas: light-dark(#f8f5ef,#211c18); --paper: light-dark(#fffcf8,#2b241e); --ink: light-dark(#2e261f,#fbf0e6);
+  --muted: light-dark(#66584d,#d0bfb1); --line: light-dark(#e6ddd1,#504137); --soft: light-dark(#f6f0e7,#362d25);
+  --track: light-dark(#eae0d4,#524139); --selected: light-dark(#f8e9dd,#493127); --accent-text: light-dark(#913920,#ffbca1);
+  --error: light-dark(#9a2f39,#ffb5bd); }
+:root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark }
+@layer base {
+  body { background: var(--canvas); color: var(--ink) }
+  :where(a,button,input,select,textarea):focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px }
+}
+@layer components {
+  [data-tone=peach] { background: light-dark(#f7e2d4,#50332a); color: light-dark(#883d2a,#ffbea5) }
+  [data-tone=sage] { background: light-dark(#e6eddf,#323d31); color: light-dark(#3d573a,#d1e5bf) }
+  [data-tone=sand] { background: light-dark(#f5ead0,#483d27); color: light-dark(#725017,#f7dda4) }
+  [data-tone=sky] { background: light-dark(#e3edf0,#293b42); color: light-dark(#315966,#bfe0ea) }
+  [data-tone=rose] { background: light-dark(#f4e2e1,#4a2c2f); color: light-dark(#8a3846,#ffc2c9) }
+  .panel { @apply rounded-2xl border border-line bg-paper }
+  .btn { @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-line bg-paper px-4 text-sm font-semibold hover:bg-soft disabled:opacity-50 }
+  .primary { @apply border-accent bg-accent text-white hover:bg-accent }
+  .field { @apply min-h-11 w-full rounded-lg border border-line bg-paper px-3 text-sm aria-invalid:border-error }
+}
