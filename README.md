@@ -1,7 +1,7 @@
 # PROWIDER
 Lead capture and automatic distribution. Next.js, PostgreSQL (`pg`), Tailwind, Zod.
 
-Live demo: (add URL)
+Live demo: https://prowider-flax-six.vercel.app
 
 ## Setup
 1. `cp .env.example .env.local` and fill in DATABASE_URL, DASHBOARD_PASSWORD, WEBHOOK_SECRET.
